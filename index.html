@@ -170,26 +170,26 @@ body.lock{overflow:hidden}
 </div>
 <script>
 var EMAIL='';
-if(EMAIL){var e=document.getElementById('email');e.textContent=EMAIL;e.href='mailto:'+EMAIL;}
+var e=document.getElementById('email');if(EMAIL){e.textContent=EMAIL;e.href='mailto:'+EMAIL;}else{e.style.display='none';}
 
 var mods=[
-['01','Instagram','CLONE','업로드 클론','ig','center 50%'],
-['02','Pinterest','CLONE','공유하기 클론','pin','center 43%'],
-['03','Asiana Pass','CONCEPT','보딩패스 컨셉','board','center 43%'],
-['04','Donut Toggle','CONCEPT','키오스크 첫 화면 컨셉','donut','center 37%'],
-['05','Untok','CLONE','운동 예약 서비스 클론','untok','center 50%'],
-['06','YT Music','CLONE','메인 화면 클론','ytm','center 50%'],
-['07','Here, Stars','CONCEPT','별자리 관측 컨셉','stars','center 17%','https://pingsbs-rgb.github.io/here-stars/'],
-['08','Error 404','CONCEPT','레고, 쿠팡 컨셉','e404','center 50%'],
-['09','Roomaite','CONCEPT','온보딩 컨셉','room','center 17%'],
-['10','TurnLoop','CONCEPT','보드게임용 타이머 컨셉','turn','center 17%'],
-['11','29CM','CLONE','쇼핑몰 알림, 장바구니 클론','c29','center 17%'],
-['12','AWS','CLONE','랜딩페이지 클론','aws','center 17%'],
-['13','Uber','CLONE','반응형 랜딩페이지 클론','uber','center 25%'],
-['14','Logitech','CLONE','AI 상담창 클론','logi','center 17%'],
-['15','Stock Calculator','CLONE','주식 물타기 계산기 클론','calc','center 17%']
+['01','Roomaite','CONCEPT','온보딩 컨셉','room','center 17%'],
+['02','Here, Stars','CONCEPT','별자리 관측 컨셉','stars','center 17%','https://pingsbs-rgb.github.io/here-stars/'],
+['03','TurnLoop','CONCEPT','보드게임용 타이머 컨셉','turn','center 17%'],
+['04','Asiana Pass','CONCEPT','보딩패스 컨셉','board','center 43%'],
+['05','Uber','CLONE','반응형 랜딩페이지 클론','uber','center 25%'],
+['06','29CM','CLONE','쇼핑몰 알림, 장바구니 클론','c29','center 17%'],
+['07','Error 404','CONCEPT','레고, 쿠팡 컨셉','e404','center 50%'],
+['08','Donut Toggle','CONCEPT','키오스크 첫 화면 컨셉','donut','center 37%'],
+['09','Instagram','CLONE','업로드 클론','ig','center 50%'],
+['10','Untok','CLONE','운동 예약 서비스 클론','untok','center 50%'],
+['11','YT Music','CLONE','메인 화면 클론','ytm','center 50%'],
+['12','Pinterest','CLONE','공유하기 클론','pin','center 43%'],
+['13','Logitech','CLONE','AI 상담창 클론','logi','center 17%'],
+['14','Stock Calculator','CLONE','주식 물타기 계산기 클론','calc','center 17%'],
+['15','AWS','CLONE','랜딩페이지 클론','aws','center 17%']
 ];
-var notes={"01": ["인스타그램 새 게시물 업로드 화면을 클론했습니다.", "Figma Variables를 활용해 하나의 화면을 화이트와 다크 두 가지 테마 버전으로 만들었습니다.", ""], "02": ["핀터레스트의 공유하기 화면을 클론 페이지로 만들었습니다.", "", ""], "03": ["아시아나항공 모바일 보딩패스 컨셉입니다. 탑승 전부터 설레는 마음으로 사진을 찍어 보딩패스를 꾸밀 수 있도록 구상했습니다.", "시간대에 따라 Day/Night 컬러 무드를 잡고, 사진 위 글씨가 잘 보이도록 딤 처리를 했습니다. 공항에 도착하면 예약한 호텔까지의 경로를 띄워 주도록 디자인했습니다.", ""], "04": ["도넛 가게 키오스크의 첫 화면 컨셉으로 만들었습니다.", "", ""], "05": ["자주 다니는 헬스장의 그룹운동 예약 서비스 화면을 클론했습니다.", "Component와 Variants를 활용해 만들었습니다.", ""], "06": ["유튜브 뮤직의 메인 화면을 클론했습니다.", "", ""], "07": ["LLM을 활용해 현재 위치에서 보이는 별자리를 알려주는 관측 앱을 만들었습니다.", "기본은 북쪽 고정 화면이지만 손으로 메인 화면의 하늘을 돌려 볼 수 있게 했습니다. 하단에는 관측 추천 장소를 넣고, 설정 탭에서 원하는 위도와 경도를 입력할 수 있게 했으며, 시간대에 따라 배경 화면이 바뀌도록 만들었습니다.", ""], "08": ["레고와 쿠팡의 404 페이지 컨셉 디자인입니다.", "배경 이미지는 GPT로 만들었고, 글씨가 잘 보이도록 딤 처리를 했습니다.", ""], "09": ["작은 습관을 실천하는 앱 서비스를 기획하며 만든 온보딩 페이지입니다.", "사용자가 선호하는 일상을 먼저 확인하고, 바로 완료할 수 있는 첫 퀘스트와 함께 메인 페이지로 넘어가도록 구상해 프로토타입까지 만들었습니다.", ""], "10": ["턴제 보드게임에서 ‘스피드게임’을 외치지만 정작 스피드게임을 못하는 친구들을 생각하며 만든 타이머 디자인입니다.", "", ""], "11": ["29CM의 알림과 장바구니 화면을 클론했습니다.", "Component와 Variants를 활용해 만들었습니다.", ""], "12": ["AWS의 메인 랜딩페이지를 클론했습니다.", "", "랜딩페이지의 전체 구성을 따라가 볼 수 있었습니다."], "13": ["우버 랜딩페이지 첫 화면을 데스크톱, 태블릿, 모바일 세 가지 크기로 클론했습니다.", "화면 너비에 따라 메뉴, 입력 영역, 이미지 배치가 바뀌도록 크기별 레이아웃을 따로 잡았습니다.", "반응형 홈페이지를 배우며 만든 작업입니다."], "14": ["로지텍 웹사이트의 AI 어시스턴트 상담창을 클론했습니다.", "", "Clip content 기능을 알게 되었습니다."], "15": ["증권 앱의 주식 물타기 계산기 화면을 클론했습니다.", "Component와 Variants를 활용해 만들었습니다.", ""]};
+var notes={"01": ["작은 습관을 실천하는 앱 서비스를 기획하며 만든 온보딩 페이지입니다.", "사용자가 선호하는 일상을 먼저 확인하고, 바로 완료할 수 있는 첫 퀘스트와 함께 메인 페이지로 넘어가도록 구상해 프로토타입까지 만들었습니다.", ""], "02": ["LLM을 활용해 현재 위치에서 보이는 별자리를 알려주는 관측 앱을 만들었습니다.", "기본은 북쪽 고정 화면이지만 손으로 메인 화면의 하늘을 돌려 볼 수 있게 했습니다. 하단에는 관측 추천 장소를 넣고, 설정 탭에서 원하는 위도와 경도를 입력할 수 있게 했으며, 시간대에 따라 배경 화면이 바뀌도록 만들었습니다.", ""], "03": ["턴제 보드게임에서 ‘스피드게임’을 외치지만 정작 스피드게임을 못하는 친구들을 생각하며 만든 타이머 디자인입니다.", "", ""], "04": ["아시아나항공 모바일 보딩패스 컨셉입니다. 탑승 전부터 설레는 마음으로 사진을 찍어 보딩패스를 꾸밀 수 있도록 구상했습니다.", "시간대에 따라 Day/Night 컬러 무드를 잡고, 사진 위 글씨가 잘 보이도록 딤 처리를 했습니다. 공항에 도착하면 예약한 호텔까지의 경로를 띄워 주도록 디자인했습니다.", ""], "05": ["우버 랜딩페이지 첫 화면을 데스크톱, 태블릿, 모바일 세 가지 크기로 클론했습니다.", "화면 너비에 따라 메뉴, 입력 영역, 이미지 배치가 바뀌도록 크기별 레이아웃을 따로 잡았습니다.", "반응형 홈페이지를 배우며 만든 작업입니다."], "06": ["29CM의 알림과 장바구니 화면을 클론했습니다.", "Component와 Variants를 활용해 만들었습니다.", ""], "07": ["레고와 쿠팡의 404 페이지 컨셉 디자인입니다.", "배경 이미지는 GPT로 만들었고, 글씨가 잘 보이도록 딤 처리를 했습니다.", ""], "08": ["도넛 가게 키오스크의 첫 화면 컨셉으로 만들었습니다.", "", ""], "09": ["인스타그램 새 게시물 업로드 화면을 클론했습니다.", "Figma Variables를 활용해 하나의 화면을 화이트와 다크 두 가지 테마 버전으로 만들었습니다.", ""], "10": ["자주 다니는 헬스장의 그룹운동 예약 서비스 화면을 클론했습니다.", "Component와 Variants를 활용해 만들었습니다.", ""], "11": ["유튜브 뮤직의 메인 화면을 클론했습니다.", "", ""], "12": ["핀터레스트의 공유하기 화면을 클론 페이지로 만들었습니다.", "", ""], "13": ["로지텍 웹사이트의 AI 어시스턴트 상담창을 클론했습니다.", "", "Clip content 기능을 알게 되었습니다."], "14": ["증권 앱의 주식 물타기 계산기 화면을 클론했습니다.", "Component와 Variants를 활용해 만들었습니다.", ""], "15": ["AWS의 메인 랜딩페이지를 클론했습니다.", "", "랜딩페이지의 전체 구성을 따라가 볼 수 있었습니다."]};
 var cases=[
 ['01','산타배송','보육원 아이들의 크리스마스 소원 후원 서비스 기획','RESEARCH · INTERVIEW · BMC · PROTOTYPE'],
 ['02','룸메잇','청년의 일상을 퀘스트로 바꾸는 생활습관 앱 기획','STEEP · 3C · FGI · BMC']
@@ -198,7 +198,7 @@ var steps=['접수','정리','결정','제작','검증'];
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 
-document.getElementById('ticker').innerHTML=mods.map(function(m){return '<span'+(m[0]==='07'?' style="color:#3DFF8F"':'')+'>✦ '+esc(m[1].toUpperCase())+'</span>';}).join('');
+document.getElementById('ticker').innerHTML=mods.map(function(m){return '<span'+(m[1]==='Here, Stars'?' style="color:#3DFF8F"':'')+'>✦ '+esc(m[1].toUpperCase())+'</span>';}).join('');
 
 document.getElementById('caseGrid').innerHTML=cases.map(function(c){
 return '<div class="mod"><div class="top"><span>CASE.'+c[0]+'</span><span>SERVICE PLANNING</span></div>'+
