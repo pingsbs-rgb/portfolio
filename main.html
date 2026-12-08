@@ -54,6 +54,33 @@ header.hero{padding:72px 0 64px;display:flex;flex-wrap:wrap;gap:48px;justify-con
 .lab figcaption span{color:#8A8A8A}
 footer{padding:96px 0 56px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px}
 .email{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,4vw,44px);font-weight:700;letter-spacing:-.02em}
+.open{all:unset;display:flex;flex-direction:column;cursor:pointer}
+.open:focus-visible{outline:2px solid #3DFF8F;outline-offset:-2px}
+.mod .livewrap{padding:0 14px 18px;margin-top:-10px}
+.ovl{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:24px 20px}
+.ovl.on{display:flex}
+.win{width:min(1040px,100%);height:min(1032px,calc(100vh - 48px));display:flex;flex-direction:column;background:#111;border:1px solid #3A3A3A;box-shadow:10px 10px 0 #000}
+.bar{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid #3A3A3A;background:repeating-linear-gradient(180deg,#1A1A1A 0 1px,#111 1px 4px);font-family:'Space Mono',monospace;font-size:12px}
+.bar .t{flex:1;text-align:center;color:#E8E8E8}
+.bar button{all:unset;cursor:pointer;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border:1px solid #555;color:#E8E8E8;font-size:14px}
+.bar button:hover,.bar button:focus-visible{border-color:#3DFF8F;color:#3DFF8F}
+.shot{flex:1 1 auto;min-height:0;background:#0A0A0A;border-bottom:1px solid #2A2A2A;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.shot img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.shot.tall{display:block;overflow-y:auto}
+.shot.tall img{width:100%;max-height:none;height:auto}
+.info{flex:0 0 auto;padding:18px 24px 20px;display:flex;flex-direction:column;gap:14px}
+.info .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.info h3{margin:2px 0 0;font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;text-transform:uppercase;letter-spacing:-.02em}
+.info .sub{font-size:14px;color:#A8A8A8;margin-top:2px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.notes div{border-top:1px solid #3A3A3A;padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.notes em{font-style:normal;font-family:'Space Mono',monospace;font-size:11px;color:#3DFF8F}
+.notes p{margin:0;font-size:14px;line-height:1.65;color:#D8D8D8}
+.nav2{flex:0 0 auto;display:flex;justify-content:space-between;padding:10px 14px;border-top:1px solid #2A2A2A;font-family:'Space Mono',monospace;font-size:12px}
+.nav2 button{all:unset;cursor:pointer;color:#8A8A8A}
+.nav2 button:hover,.nav2 button:focus-visible{color:#3DFF8F}
+body.lock{overflow:hidden}
+.labdesc{margin:0 0 16px;font-size:14px;line-height:1.7;color:#A8A8A8}
 </style>
 </head>
 <body>
@@ -100,15 +127,17 @@ footer{padding:96px 0 56px;display:flex;flex-wrap:wrap;justify-content:space-bet
 <section id="lab" style="margin-top:120px;padding-top:72px;border-top:1px solid #2A2A2A">
 <div class="sechead"><h2>Visual Lab</h2><span>SCENE DIRECTION / SRC: MIDJOURNEY</span></div>
 <div class="series"><span>SERIES_01 — RUINED PARK</span><span>3 TAKES</span></div>
+<p class="labdesc">미드저니로 만들었으며, 디스토피아 테마파크를 구상했습니다.</p>
 <div class="grid lab" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px">
 <figure><div class="im"><img src="img/lab_dusk.jpg" alt="노을이 지는 폐허 놀이공원 장면" loading="lazy"></div><figcaption>TAKE 01<span>DUSK</span></figcaption></figure>
 <figure><div class="im"><img src="img/lab_blue.jpg" alt="푸른 밤의 폐허 놀이공원 장면" loading="lazy"></div><figcaption>TAKE 02<span>BLUE HOUR</span></figcaption></figure>
 <figure><div class="im"><img src="img/lab_moon.jpg" alt="달빛 아래 폐허 놀이공원 장면" loading="lazy"></div><figcaption>TAKE 03<span>MOONLIGHT</span></figcaption></figure>
 </div>
 <div class="series" style="margin-top:40px"><span>SERIES_02 — OPPOSITE MOODS</span><span>2 TAKES</span></div>
+<p class="labdesc">미드저니로 만든 정반대 분위기의 두 장면입니다.</p>
 <div class="grid lab" style="grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:16px">
-<figure><div class="im"><img src="img/lab_summer.jpg" alt="여름 들판에서 나비를 바라보는 소년" loading="lazy"></div><figcaption>TAKE 01<span>SUMMER</span></figcaption></figure>
-<figure><div class="im"><img src="img/lab_fog.jpg" alt="안개 낀 밤의 학교 운동장에 서 있는 학생들" loading="lazy"></div><figcaption>TAKE 02<span>FOG</span></figcaption></figure>
+<figure><div class="im"><img src="img/lab_summer.jpg" alt="여름 들판에서 나비를 바라보는 소년" loading="lazy"></div><figcaption>TAKE 01<span>SUMMER</span></figcaption><p class="labdesc" style="margin:0">헤르만 헤세의 수필 「나비」의 첫 부분을 구상했습니다.</p></figure>
+<figure><div class="im"><img src="img/lab_fog.jpg" alt="안개 낀 밤의 학교 운동장에 서 있는 학생들" loading="lazy"></div><figcaption>TAKE 02<span>FOG</span></figcaption><p class="labdesc" style="margin:0">학교를 배경으로 음산한 공포 컨셉을 구상했습니다.</p></figure>
 </div>
 </section>
 
@@ -124,6 +153,21 @@ footer{padding:96px 0 56px;display:flex;flex-wrap:wrap;justify-content:space-bet
 </footer>
 </div>
 
+<div class="ovl" id="ovl" aria-hidden="true">
+<div class="win" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+<div class="bar"><span style="color:#3DFF8F">●</span><span class="t" id="mFile"></span><button type="button" id="mClose" aria-label="닫기">✕</button></div>
+<div class="shot"><img id="mImg" alt=""></div>
+<div class="info">
+<div class="head"><div><span class="mono" id="mMeta" style="font-size:11px;color:#8A8A8A"></span><h3 id="mTitle"></h3><div class="sub" id="mCopy"></div></div><div id="mLive"></div></div>
+<div class="notes">
+<div><em>[설명]</em><p id="mD"></p></div>
+<div><em>[고려한 점]</em><p id="mC"></p></div>
+<div><em>[느낀 점]</em><p id="mF"></p></div>
+</div>
+</div>
+<div class="nav2"><button type="button" id="mPrev">← PREV</button><span class="mono" id="mPos" style="color:#555"></span><button type="button" id="mNext">NEXT →</button></div>
+</div>
+</div>
 <script>
 var EMAIL='';
 if(EMAIL){var e=document.getElementById('email');e.textContent=EMAIL;e.href='mailto:'+EMAIL;}
@@ -141,10 +185,11 @@ var mods=[
 ['10','TurnLoop','CONCEPT','보드게임용 타이머 컨셉','turn','center 17%'],
 ['11','29CM','CLONE','쇼핑몰 알림, 장바구니 클론','c29','center 17%'],
 ['12','AWS','CLONE','랜딩페이지 클론','aws','center 17%'],
-['13','Cafe24','CLONE','랜딩페이지 클론','cafe24','center 17%'],
+['13','Uber','CLONE','반응형 랜딩페이지 클론','uber','center 25%'],
 ['14','Logitech','CLONE','AI 상담창 클론','logi','center 17%'],
 ['15','Stock Calculator','CLONE','주식 물타기 계산기 클론','calc','center 17%']
 ];
+var notes={"01": ["인스타그램 새 게시물 업로드 화면을 클론했습니다.", "Figma Variables를 활용해 하나의 화면을 화이트와 다크 두 가지 테마 버전으로 만들었습니다.", ""], "02": ["핀터레스트의 공유하기 화면을 클론 페이지로 만들었습니다.", "", ""], "03": ["아시아나항공 모바일 보딩패스 컨셉입니다. 탑승 전부터 설레는 마음으로 사진을 찍어 보딩패스를 꾸밀 수 있도록 구상했습니다.", "시간대에 따라 Day/Night 컬러 무드를 잡고, 사진 위 글씨가 잘 보이도록 딤 처리를 했습니다. 공항에 도착하면 예약한 호텔까지의 경로를 띄워 주도록 디자인했습니다.", ""], "04": ["도넛 가게 키오스크의 첫 화면 컨셉으로 만들었습니다.", "", ""], "05": ["자주 다니는 헬스장의 그룹운동 예약 서비스 화면을 클론했습니다.", "Component와 Variants를 활용해 만들었습니다.", ""], "06": ["유튜브 뮤직의 메인 화면을 클론했습니다.", "", ""], "07": ["LLM을 활용해 현재 위치에서 보이는 별자리를 알려주는 관측 앱을 만들었습니다.", "기본은 북쪽 고정 화면이지만 손으로 메인 화면의 하늘을 돌려 볼 수 있게 했습니다. 하단에는 관측 추천 장소를 넣고, 설정 탭에서 원하는 위도와 경도를 입력할 수 있게 했으며, 시간대에 따라 배경 화면이 바뀌도록 만들었습니다.", ""], "08": ["레고와 쿠팡의 404 페이지 컨셉 디자인입니다.", "배경 이미지는 GPT로 만들었고, 글씨가 잘 보이도록 딤 처리를 했습니다.", ""], "09": ["작은 습관을 실천하는 앱 서비스를 기획하며 만든 온보딩 페이지입니다.", "사용자가 선호하는 일상을 먼저 확인하고, 바로 완료할 수 있는 첫 퀘스트와 함께 메인 페이지로 넘어가도록 구상해 프로토타입까지 만들었습니다.", ""], "10": ["턴제 보드게임에서 ‘스피드게임’을 외치지만 정작 스피드게임을 못하는 친구들을 생각하며 만든 타이머 디자인입니다.", "", ""], "11": ["29CM의 알림과 장바구니 화면을 클론했습니다.", "Component와 Variants를 활용해 만들었습니다.", ""], "12": ["AWS의 메인 랜딩페이지를 클론했습니다.", "", "랜딩페이지의 전체 구성을 따라가 볼 수 있었습니다."], "13": ["우버 랜딩페이지 첫 화면을 데스크톱, 태블릿, 모바일 세 가지 크기로 클론했습니다.", "화면 너비에 따라 메뉴, 입력 영역, 이미지 배치가 바뀌도록 크기별 레이아웃을 따로 잡았습니다.", "반응형 홈페이지를 배우며 만든 작업입니다."], "14": ["로지텍 웹사이트의 AI 어시스턴트 상담창을 클론했습니다.", "", "Clip content 기능을 알게 되었습니다."], "15": ["증권 앱의 주식 물타기 계산기 화면을 클론했습니다.", "Component와 Variants를 활용해 만들었습니다.", ""]};
 var cases=[
 ['01','산타배송','보육원 아이들의 크리스마스 소원 후원 서비스 기획','RESEARCH · INTERVIEW · BMC · PROTOTYPE'],
 ['02','룸메잇','청년의 일상을 퀘스트로 바꾸는 생활습관 앱 기획','STEEP · 3C · FGI · BMC']
@@ -163,12 +208,36 @@ return '<div class="mod"><div class="top"><span>CASE.'+c[0]+'</span><span>SERVIC
 '<div class="steps">'+steps.map(function(s){return '<div><span></span><em>'+s+'</em></div>';}).join('')+'</div></div></div>';
 }).join('');
 
-document.getElementById('modGrid').innerHTML=mods.map(function(m){
-return '<div class="mod"><div class="top"><span>MOD.'+m[0]+'</span><span>'+m[2]+'</span></div>'+
-'<div class="thumb"><img src="img/'+m[4]+'.jpg" alt="'+esc(m[1])+' 작업 화면" loading="lazy" style="object-position:'+m[5]+'"></div>'+
-'<div class="txt"><span class="name">'+esc(m[1])+'</span><span class="copy">'+esc(m[3])+'</span>'+
-(m[6]?'<a class="live" href="'+m[6]+'" target="_blank" rel="noopener"><i></i>LIVE APP ↗</a>':'')+'</div></div>';
+document.getElementById('modGrid').innerHTML=mods.map(function(m,i){
+return '<article class="mod"><button type="button" class="open" data-i="'+i+'" aria-label="'+esc(m[1])+' 자세히 보기"><div class="top"><span>MOD.'+m[0]+'</span><span>'+m[2]+'</span></div>'+
+'<div class="thumb"><img src="img/'+m[4]+'.jpg" alt="" loading="lazy" style="object-position:'+m[5]+'"></div>'+
+'<div class="txt"><span class="name">'+esc(m[1])+'</span><span class="copy">'+esc(m[3])+'</span></div></button>'+
+(m[6]?'<div class="livewrap"><a class="live" href="'+m[6]+'" target="_blank" rel="noopener"><i></i>LIVE APP ↗</a></div>':'')+'</article>';
 }).join('');
+
+var ovl=document.getElementById('ovl'),cur=0,lastFocus=null;
+function $(id){return document.getElementById(id);}
+function fill(i){
+var m=mods[i],n=notes[m[0]]||['','',''];cur=i;
+$('mFile').textContent=m[1].toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/_$/,'')+'.exe';
+$('mImg').src='img/full/'+m[4]+'.jpg';
+$('mImg').alt=m[1]+' 작업 화면';
+$('mMeta').textContent='MOD.'+m[0]+' / '+m[2];
+$('mTitle').textContent=m[1];
+$('mCopy').textContent=m[3];
+[['mD',n[0]],['mC',n[1]],['mF',n[2]]].forEach(function(p){$(p[0]).textContent=p[1];$(p[0]).parentNode.style.display=p[1]?'':'none';});
+$('mLive').innerHTML=m[6]?'<a class="live" href="'+m[6]+'" target="_blank" rel="noopener"><i></i>LIVE APP ↗</a>':'';
+$('mPos').textContent=m[0]+' / '+mods.length;
+var sh=document.querySelector('.shot');sh.classList.toggle('tall',m[4]==='aws');sh.scrollTop=0;
+}
+function openM(i){lastFocus=document.activeElement;fill(i);ovl.classList.add('on');ovl.setAttribute('aria-hidden','false');document.body.classList.add('lock');$('mClose').focus();}
+function closeM(){ovl.classList.remove('on');ovl.setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(lastFocus)lastFocus.focus();}
+$('modGrid').addEventListener('click',function(e){var b=e.target.closest('.open');if(b)openM(+b.dataset.i);});
+$('mClose').onclick=closeM;
+$('mPrev').onclick=function(){fill((cur-1+mods.length)%mods.length);};
+$('mNext').onclick=function(){fill((cur+1)%mods.length);};
+ovl.addEventListener('click',function(e){if(e.target===ovl)closeM();});
+document.addEventListener('keydown',function(e){if(!ovl.classList.contains('on'))return;if(e.key==='Escape')closeM();if(e.key==='ArrowLeft')$('mPrev').click();if(e.key==='ArrowRight')$('mNext').click();});
 </script>
 </body>
 </html>
