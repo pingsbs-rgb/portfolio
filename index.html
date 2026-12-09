@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XYP0TZDJ18"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XYP0TZDJ18');</script>
 <title>SOBOK · PORTFOLIO OS</title>
 <link rel="icon" href="img/star.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -224,12 +226,14 @@ $('mLive').innerHTML=m[6]?'<a class="live" href="'+m[6]+'" target="_blank" rel="
 $('mPos').textContent=m[0]+' / '+mods.length;
 var sh=document.querySelector('.shot');sh.classList.toggle('tall',m[4]==='aws');sh.scrollTop=0;
 }
-function openM(i){lastFocus=document.activeElement;fill(i);ovl.classList.add('on');ovl.setAttribute('aria-hidden','false');document.body.classList.add('lock');$('mClose').focus();}
+function track(n,p){try{if(window.gtag)gtag('event',n,p);}catch(e){}}
+function openM(i){lastFocus=document.activeElement;fill(i);track('module_open',{module_no:mods[i][0],module_name:mods[i][1]});ovl.classList.add('on');ovl.setAttribute('aria-hidden','false');document.body.classList.add('lock');$('mClose').focus();}
 function closeM(){ovl.classList.remove('on');ovl.setAttribute('aria-hidden','true');document.body.classList.remove('lock');if(lastFocus)lastFocus.focus();}
 $('modGrid').addEventListener('click',function(e){var b=e.target.closest('.open');if(b)openM(+b.dataset.i);});
 $('mClose').onclick=closeM;
-$('mPrev').onclick=function(){fill((cur-1+mods.length)%mods.length);};
-$('mNext').onclick=function(){fill((cur+1)%mods.length);};
+$('mPrev').onclick=function(){fill((cur-1+mods.length)%mods.length);track('module_view',{module_no:mods[cur][0],module_name:mods[cur][1],via:'prev'});};
+$('mNext').onclick=function(){fill((cur+1)%mods.length);track('module_view',{module_no:mods[cur][0],module_name:mods[cur][1],via:'next'});};
+document.addEventListener('click',function(e){var l=e.target.closest('a.live');if(l)track('live_app_click',{module_name:'Here, Stars',link_url:l.href});});
 ovl.addEventListener('click',function(e){if(e.target===ovl)closeM();});
 window.addEventListener('load',function(){setTimeout(function(){mods.forEach(function(m){new Image().src='img/full/'+m[4]+'.jpg';});},1500);});
 document.addEventListener('keydown',function(e){if(!ovl.classList.contains('on'))return;if(e.key==='Escape')closeM();if(e.key==='ArrowLeft')$('mPrev').click();if(e.key==='ArrowRight')$('mNext').click();});
