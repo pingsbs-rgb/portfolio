@@ -67,7 +67,10 @@ footer{padding:96px 0 56px;display:flex;flex-wrap:wrap;justify-content:space-bet
 .bar button{all:unset;cursor:pointer;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border:1px solid #555;color:#E8E8E8;font-size:14px}
 .bar button:hover,.bar button:focus-visible{border-color:#3DFF8F;color:#3DFF8F}
 .shot{flex:1 1 auto;min-height:0;background:#0A0A0A;border-bottom:1px solid #2A2A2A;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.shot img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.shot{position:relative}
+.shot img{display:block;max-width:100%;max-height:100%;object-fit:contain;transition:opacity .2s}
+.shot.loading img{opacity:0}
+.shot.loading::after{content:"LOADING...";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:'Space Mono',monospace;font-size:12px;color:#555;letter-spacing:.1em}
 .shot.tall{display:block;overflow-y:auto}
 .shot.tall img{width:100%;max-height:none;height:auto}
 .info{flex:0 0 auto;padding:18px 24px 20px;display:flex;flex-direction:column;gap:14px}
@@ -211,7 +214,7 @@ function $(id){return document.getElementById(id);}
 function fill(i){
 var m=mods[i],n=notes[m[0]]||['','',''];cur=i;
 $('mFile').textContent=m[1].toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/_$/,'')+'.exe';
-$('mImg').src='img/full/'+m[4]+'.jpg';
+var im=$('mImg'),sh0=document.querySelector('.shot'),src='img/full/'+m[4]+'.jpg';sh0.classList.add('loading');im.onload=function(){sh0.classList.remove('loading');};im.removeAttribute('src');im.src=src;if(im.complete&&im.naturalWidth)sh0.classList.remove('loading');[1,-1].forEach(function(d){var k=(i+d+mods.length)%mods.length;new Image().src='img/full/'+mods[k][4]+'.jpg';});
 $('mImg').alt=m[1]+' 작업 화면';
 $('mMeta').textContent='MOD.'+m[0]+' / '+m[2];
 $('mTitle').textContent=m[1];
@@ -228,6 +231,7 @@ $('mClose').onclick=closeM;
 $('mPrev').onclick=function(){fill((cur-1+mods.length)%mods.length);};
 $('mNext').onclick=function(){fill((cur+1)%mods.length);};
 ovl.addEventListener('click',function(e){if(e.target===ovl)closeM();});
+window.addEventListener('load',function(){setTimeout(function(){mods.forEach(function(m){new Image().src='img/full/'+m[4]+'.jpg';});},1500);});
 document.addEventListener('keydown',function(e){if(!ovl.classList.contains('on'))return;if(e.key==='Escape')closeM();if(e.key==='ArrowLeft')$('mPrev').click();if(e.key==='ArrowRight')$('mNext').click();});
 </script>
 </body>
